@@ -1,0 +1,60 @@
+{
+	"name": "@kitsuned/webos-luna-wam-bridge",
+	"version": "0.1.0",
+	"description": "Browser PalmServiceBridge transport for the isomorphic Luna client",
+	"license": "MIT",
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		}
+	},
+	"files": [
+		"dist",
+		"LICENSE"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsc --emitDeclarationOnly && node -e \"require('node:fs').copyFileSync('dist/index.d.ts', 'dist/index.d.cts')\" && webpack",
+		"prepack": "yarn build",
+		"lint": "eslint \"src/**/*.ts\""
+	},
+	"dependencies": {
+		"@kitsuned/webos-luna-isomorphic-client": "1.1.0"
+	},
+	"devDependencies": {
+		"@babel/core": "8.1.4",
+		"@babel/preset-env": "8.1.4",
+		"@babel/preset-typescript": "8.0.7",
+		"@kitsuned/eslint-config": "0.1.0",
+		"babel-loader": "10.1.1",
+		"eslint": "10.16.0",
+		"prettier": "3.10.1",
+		"typescript": "6.0.3",
+		"webpack": "5.113.0",
+		"webpack-cli": "7.3.1"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/kitsuned/webos-luna-wam-bridge.git"
+	},
+	"bugs": {
+		"url": "https://github.com/kitsuned/webos-luna-wam-bridge/issues"
+	},
+	"homepage": "https://github.com/kitsuned/webos-luna-wam-bridge#readme",
+	"publishConfig": {
+		"access": "public"
+	},
+	"packageManager": "yarn@4.19.0",
+	"prettier": "@kitsuned/eslint-config/prettier"
+}
